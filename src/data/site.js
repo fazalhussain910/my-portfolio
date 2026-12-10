@@ -82,8 +82,11 @@ export const projects = [
     text: "My own ChatGPT-style AI assistant that doesn't just chat, it acts. It can control the computer, take Urdu/English voice commands, control a phone from the PC, and learn tasks by watching me do them. Built solo with LangChain + Claude.",
     // Repo is private: no code link. No live demo yet; screen recording to come.
     url: null,
-    image: null,
-    color: "#14181F",
+    // Cover: crop of C:/AgenticGPT/screenshots/06 (agent asks approval before creating a file).
+    image: "/media/project-agenticgpt.webp",
+    width: 1440,
+    height: 900,
+    color: "#1B2330",
   },
   {
     id: "agentic-aim",
