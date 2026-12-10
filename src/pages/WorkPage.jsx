@@ -66,6 +66,7 @@ export default function WorkPage({ ready }) {
             <div className="chips" role="group" aria-label="Filter projects">
               {projectTypes.map((t) => {
                 const count = t.id === "all" ? projects.length : projects.filter((p) => p.type === t.id).length;
+                if (count === 0) return null;
                 return (
                   <button
                     key={t.id}
