@@ -1,6 +1,6 @@
 # Fazal Hussain — Personal Portfolio Website
 
-A personal portfolio website for **Fazal Hussain**, a Web Developer and Agentic AI Enthusiast from Faisalabad, Pakistan.
+A personal portfolio website for **Fazal Hussain**, an Agentic AI Developer + Web Developer from Faisalabad, Pakistan.
 
 Rebuilt from scratch with React + Vite, featuring a dark neon aesthetic, glassmorphism cards, purple/electric-blue/cyan gradients, smooth micro-interactions, responsive mobile layout, and zero bloat (runs on an 8 GB RAM laptop).
 
