@@ -128,29 +128,32 @@ export default function Hero({ ready }) {
         </div>
       </div>
 
-      <div className="hero__badge">
-        <p>
-          Located in
-          <br />
-          {site.location}
-        </p>
-        <span className="hero__globe">
-          <Globe />
-        </span>
-      </div>
+      {/* Content sits in its own area above the marquee band, so the two can never overlap */}
+      <div className="hero__content">
+        <div className="hero__badge">
+          <p>
+            Located in
+            <br />
+            {site.location}
+          </p>
+          <span className="hero__globe">
+            <Globe />
+          </span>
+        </div>
 
-      <div className="hero__role">
-        <svg className="hero__arrow" viewBox="0 0 14 14" aria-hidden="true">
-          <path d="M1 1 L13 13 M13 3 V13 H3" />
-        </svg>
-        <p className="hero__title">
-          Agentic AI Developer
-          <br />+ Web Developer
-        </p>
-        <p className="hero__intro">{site.intro}</p>
-        <RoundButton href={site.whatsappUrl} variant="accent" external className="hero__cta">
-          Message me on WhatsApp
-        </RoundButton>
+        <div className="hero__role">
+          <svg className="hero__arrow" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M1 1 L13 13 M13 3 V13 H3" />
+          </svg>
+          <p className="hero__title">
+            Agentic AI Developer
+            <br />+ Web Developer
+          </p>
+          <p className="hero__intro">{site.intro}</p>
+          <RoundButton href={site.whatsappUrl} variant="accent" external className="hero__cta">
+            Message me on WhatsApp
+          </RoundButton>
+        </div>
       </div>
     </section>
   );

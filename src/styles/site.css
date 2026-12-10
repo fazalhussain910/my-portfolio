@@ -45,12 +45,31 @@
    ========================================================= */
 .hero {
   position: relative;
-  height: 100vh;
-  height: 100svh;
-  min-height: 620px;
+  /* Flex column: content on top, marquee band reserved at the bottom.
+     min-height (not height) so the hero grows instead of letting them overlap. */
+  display: flex;
+  flex-direction: column;
+  min-height: max(620px, 100vh);
+  min-height: max(620px, 100svh);
   overflow: hidden;
   background: var(--grey);
   --ph: 88%; /* portrait height; the mask uses the same value to stay aligned */
+  --mq-size: clamp(5.5rem, 15vw, 24rem); /* marquee font size = its line height */
+  --mq-bottom: clamp(1rem, 5vh, 4.5rem); /* marquee distance from the hero bottom */
+  --mq-gap: 3rem; /* minimum space between content and the marquee */
+}
+
+/* Everything except the marquee lives here, ending above the marquee band */
+.hero__content {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-top: 7rem; /* clears the top bar */
+  margin-bottom: calc(var(--mq-bottom) + var(--mq-size) + var(--mq-gap));
 }
 
 .topbar {
@@ -77,7 +96,7 @@
 .hero__marquee {
   position: absolute;
   left: 0;
-  bottom: 8%;
+  bottom: var(--mq-bottom);
   width: 100%;
   white-space: nowrap;
   pointer-events: none;
@@ -87,7 +106,7 @@
 .hero__track {
   position: relative;
   display: inline-block;
-  font-size: clamp(5.5rem, 15vw, 24rem);
+  font-size: var(--mq-size);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1;
@@ -132,10 +151,8 @@
 }
 
 .hero__badge {
-  position: absolute;
-  top: 44%;
-  left: 0;
-  z-index: 3;
+  align-self: center;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 2.25rem;
@@ -191,13 +208,10 @@
 }
 
 .hero__role {
-  position: absolute;
-  top: 34%;
-  right: var(--pad);
-  z-index: 3;
   /* Never wider than the space left of the right padding, so it can't run off-screen */
-  width: min(26rem, 100% - 2 * var(--pad));
+  flex: 0 1 24rem;
   min-width: 0;
+  margin-right: var(--pad);
 }
 
 .hero__role .hero__cta {
@@ -222,9 +236,9 @@
 }
 
 .hero__intro {
-  margin: 1rem 0 1.75rem;
+  margin: 0.9rem 0 1.5rem;
   color: #46474b;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
 }
 
 /* =========================================================
@@ -838,14 +852,21 @@
 
   .hero {
     --ph: 66%;
+    --mq-gap: 2.5rem;
+  }
+
+  /* Role at the top, badge at the bottom of the content area */
+  .hero__content {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    padding-top: 6.25rem;
   }
 
   .hero__role {
-    top: 6.25rem;
-    left: var(--pad);
-    right: var(--pad);
-    width: auto;
-    max-width: none;
+    order: -1;
+    flex: none;
+    margin: 0 var(--pad);
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -862,8 +883,7 @@
   }
 
   .hero__badge {
-    top: auto;
-    bottom: 31%;
+    align-self: flex-start;
     gap: 1.25rem;
     padding: 0.8rem 0.8rem 0.8rem var(--pad);
     font-size: 0.85rem;
@@ -879,8 +899,8 @@
     height: 28px;
   }
 
-  .hero__marquee {
-    bottom: 5%;
+  .hero {
+    --mq-bottom: clamp(1rem, 4vh, 2.5rem);
   }
 
   .services__head,
