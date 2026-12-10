@@ -12,11 +12,11 @@ export default function Work() {
         <MaskLines id="work-title" className="section-title" lines={["Real projects,", "shipped."]} />
       </div>
 
-      <ProjectList projects={projects} />
+      <ProjectList projects={projects.slice(0, 5)} />
 
       <div className="work__more">
         <RoundButton to="/work" variant="outline">
-          All work in detail
+          More work
         </RoundButton>
       </div>
     </section>

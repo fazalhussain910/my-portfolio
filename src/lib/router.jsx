@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import Home from "../pages/Home";
+import { projectById } from "../data/site";
 
 /*
  * A tiny client-side router: four pages don't need a routing library.
@@ -13,18 +14,36 @@ const loaders = {
   "/contact": () => import("../pages/ContactPage"),
 };
 const notFound = () => import("../pages/NotFound");
+const projectPage = () => import("../pages/ProjectPage");
 
 export const labels = { "/": "Home", "/work": "Work", "/about": "About", "/contact": "Contact" };
 
 export const normalize = (path) => (path.replace(/\/+$/, "") || "/").toLowerCase();
 
-/** Loads the page for a path. Resolves to { path, label, Component }. */
+/** "/work/<id>" of a known project, or null. */
+const projectFor = (path) => {
+  const m = path.match(/^\/work\/([a-z0-9-]+)$/);
+  return (m && projectById[m[1]]) || null;
+};
+
+/** Curtain / document title label for a path. */
+export const labelFor = (rawPath) => {
+  const path = normalize(rawPath);
+  return labels[path] ?? projectFor(path)?.title ?? "Not found";
+};
+
+/** Loads the page for a path. Resolves to { path, label, Component, params }. */
 export async function loadRoute(rawPath) {
   const path = normalize(rawPath);
-  const label = labels[path] ?? "Not found";
-  if (path === "/") return { path, label, Component: Home };
+  const label = labelFor(path);
+  if (path === "/") return { path, label, Component: Home, params: {} };
+  const project = projectFor(path);
+  if (project) {
+    const mod = await projectPage();
+    return { path, label, Component: mod.default, params: { project } };
+  }
   const mod = await (loaders[path] ?? notFound)();
-  return { path, label, Component: mod.default };
+  return { path, label, Component: mod.default, params: {} };
 }
 
 export const RouterContext = createContext({ path: "/", navigate: () => {} });

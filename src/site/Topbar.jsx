@@ -22,7 +22,7 @@ export default function Topbar({ light = false }) {
               <Magnetic strength={0.25}>
                 <Link
                   to={item.to}
-                  className={`link-dot ${path === item.to ? "is-active" : ""}`}
+                  className={`link-dot ${path === item.to || path.startsWith(`${item.to}/`) ? "is-active" : ""}`}
                   aria-current={path === item.to ? "page" : undefined}
                 >
                   {item.label}

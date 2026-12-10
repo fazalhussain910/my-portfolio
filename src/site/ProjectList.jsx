@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, canHover, prefersReducedMotion } from "../lib/motion";
+import { Link } from "../lib/router";
 
 export function ProjectVisual({ project, inline = false }) {
   if (project.image) {
@@ -20,16 +21,6 @@ export function ProjectVisual({ project, inline = false }) {
       <span>{project.title}</span>
       <small>{project.category}</small>
     </div>
-  );
-}
-
-/** Opens the project in a new tab, or renders a plain block when there is no public link. */
-export function ProjectLink({ project, className, children }) {
-  if (!project.url) return <div className={className}>{children}</div>;
-  return (
-    <a href={project.url} target="_blank" rel="noopener noreferrer" className={className}>
-      {children}
-    </a>
   );
 }
 
@@ -91,6 +82,7 @@ export default function ProjectList({ projects }) {
 
   const show = contextSafe((e, active) => {
     if (!motion.current) return;
+    if (!active) playOnly(-1);
     // Start at the cursor instead of flying in from the corner.
     if (active && gsap.getProperty(modal.current, "scale") < 0.05) {
       gsap.set([modal.current, cursor.current], { x: e.clientX, y: e.clientY });
@@ -103,9 +95,17 @@ export default function ProjectList({ projects }) {
     });
   });
 
+  // Only the hovered project's preview video plays; it loads on first hover (preload="none").
+  const playOnly = (index) => {
+    strip.current?.querySelectorAll("video").forEach((v) => {
+      if (Number(v.dataset.index) === index) v.play().catch(() => {});
+      else v.pause();
+    });
+  };
+
   const select = contextSafe((index) => {
     if (!motion.current) return;
-    cursor.current.textContent = projects[index].url ? "View" : "Private";
+    playOnly(index);
     gsap.to(strip.current, {
       yPercent: (-100 / projects.length) * index,
       duration: 0.5,
@@ -124,7 +124,7 @@ export default function ProjectList({ projects }) {
       >
         {projects.map((p, i) => (
           <li key={p.id} className="project" onMouseEnter={preview ? () => select(i) : undefined}>
-            <ProjectLink project={p} className="project__link">
+            <Link to={`/work/${p.id}`} className="project__link">
               <div className="project__inner">
                 <div className="project__media" style={{ background: p.color }}>
                   <ProjectVisual project={p} inline />
@@ -135,7 +135,7 @@ export default function ProjectList({ projects }) {
                 </div>
                 <p className="project__cat">{p.category}</p>
               </div>
-            </ProjectLink>
+            </Link>
           </li>
         ))}
       </ol>
@@ -144,9 +144,24 @@ export default function ProjectList({ projects }) {
         <>
           <div ref={modal} className="preview" aria-hidden="true">
             <div ref={strip} className="preview__strip" style={{ height: `${projects.length * 100}%` }}>
-              {projects.map((p) => (
+              {projects.map((p, i) => (
                 <div key={p.id} className="preview__slide" style={{ background: p.color }}>
-                  <ProjectVisual project={p} />
+                  {p.video ? (
+                    <video
+                      className="preview__video"
+                      data-index={i}
+                      poster={p.video.poster}
+                      muted
+                      loop
+                      playsInline
+                      preload="none"
+                    >
+                      <source src={p.video.webm} type="video/webm" />
+                      <source src={p.video.mp4} type="video/mp4" />
+                    </video>
+                  ) : (
+                    <ProjectVisual project={p} />
+                  )}
                 </div>
               ))}
             </div>

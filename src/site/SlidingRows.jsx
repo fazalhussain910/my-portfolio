@@ -4,8 +4,8 @@ import { projects } from "../data/site";
 
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
 const rows = [
-  ["agentic-aim", "al-khalil-bakery", "neural-fetch", "invoix-fbr"],
-  ["invoix-fbr", "kisan-dost", "agentic-aim", "al-khalil-bakery"],
+  ["agentic-gpt", "gta-vi-fan-site", "neural-fetch", "al-khalil-bakery"],
+  ["invoix-fbr", "agentic-aim", "agentic-gpt", "gta-vi-fan-site"],
 ];
 
 /** Two rows of project tiles moving in opposite directions while scrolling. */

@@ -108,7 +108,7 @@ export default function Menu() {
                     ref={i === 0 ? firstLink : undefined}
                     to={item.to}
                     onClick={() => setOpen(false)}
-                    className={path === item.to ? "is-active" : undefined}
+                    className={path === item.to || path.startsWith(`${item.to}/`) ? "is-active" : undefined}
                     aria-current={path === item.to ? "page" : undefined}
                   >
                     {item.label}

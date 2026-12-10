@@ -1450,3 +1450,241 @@
     transition: none;
   }
 }
+
+/* =========================================================
+   Project page (/work/<id>)
+   ========================================================= */
+.project-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pinfo {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2.5rem clamp(1.5rem, 3vw, 3rem);
+}
+
+.pinfo__text {
+  grid-column: 1 / span 7;
+}
+
+.pinfo__lead {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.pinfo__para {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.pfacts {
+  grid-column: 9 / -1;
+}
+
+.pfacts > div {
+  --rule: 1;
+  position: relative;
+  padding: 1.25rem 0 1.5rem;
+}
+
+/* Rule drawn with a transform so it can animate cheaply */
+.pfacts > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(var(--rule));
+  transform-origin: left;
+}
+
+.pfacts dt {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pfacts__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.pfacts__stack li {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.pfacts__links {
+  display: grid;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.pmedia {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-top: 0;
+}
+
+.pmedia__frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: clamp(1.25rem, 6%, 5rem);
+  overflow: hidden;
+  border-radius: 4px;
+  margin: 0;
+}
+
+.pmedia__frame img {
+  width: 100%;
+  border-radius: 3px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+}
+
+.pmedia__frame .tile-text span {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+}
+
+.pmedia__phones {
+  display: flex;
+  justify-content: center;
+  gap: clamp(1rem, 4vw, 4rem);
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 6%, 5rem);
+  border-radius: 4px;
+}
+
+.pmedia__phone {
+  width: min(320px, 42vw);
+  margin: 0;
+}
+
+.pmedia__phone img {
+  width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+}
+
+/* Preview video */
+.pvideo {
+  position: relative;
+  width: 100%;
+  margin: 0;
+}
+
+.pvideo__el {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  background: var(--ink);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.22);
+}
+
+.pvideo__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.pvideo__play svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+  fill: currentColor;
+}
+
+.pvideo__play:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 4px;
+}
+
+.pmedia__frame--video {
+  aspect-ratio: auto;
+}
+
+/* Next project */
+.pnext {
+  padding: clamp(5rem, 10vw, 9rem) var(--pad) clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  text-align: center;
+}
+
+.pnext__link {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+.pnext__title {
+  font-size: clamp(3rem, 10vw, 9rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.pnext__link:hover .pnext__title {
+  opacity: 0.55;
+  transform: translateX(1rem);
+}
+
+.pnext__cat {
+  color: var(--muted);
+}
+
+.pnext__all {
+  margin-top: 3rem;
+}
+
+/* Hover-preview video (home + work list) */
+.preview__video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 900px) {
+  .pinfo__text,
+  .pfacts {
+    grid-column: 1 / -1;
+  }
+
+  .pmedia__frame {
+    padding: 1rem;
+  }
+
+  .pvideo__play {
+    width: 68px;
+    height: 68px;
+  }
+}

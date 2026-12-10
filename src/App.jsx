@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, setLenis, getLenis, prefersReducedMotion, scrollToHash } from "./lib/motion";
-import { RouterContext, loadRoute, labels, normalize } from "./lib/router";
+import { RouterContext, loadRoute, labelFor, normalize } from "./lib/router";
 import Home from "./pages/Home";
 import Preloader from "./site/Preloader";
 import Curtain from "./site/Curtain";
@@ -26,7 +26,7 @@ export default function App() {
   const [preloading, setPreloading] = useState(shouldPreload);
   const [ready, setReady] = useState(() => !preloading);
   const [route, setRoute] = useState(() =>
-    initialPath === "/" ? { path: "/", label: "Home", Component: Home } : null
+    initialPath === "/" ? { path: "/", label: "Home", Component: Home, params: {} } : null
   );
   const routeRef = useRef(route);
   routeRef.current = route;
@@ -93,7 +93,7 @@ export default function App() {
     const animate = !prefersReducedMotion();
     try {
       const loading = loadRoute(path);
-      if (animate) await curtain.current.cover(labels[path] ?? "Not found");
+      if (animate) await curtain.current.cover(labelFor(path));
       const next = await loading;
 
       flushSync(() => setRoute(next));
@@ -139,7 +139,7 @@ export default function App() {
       {preloading && <Preloader onExitStart={onExitStart} onDone={() => setPreloading(false)} />}
       <Curtain ref={curtain} />
       <Menu />
-      {Page && <Page ready={ready} />}
+      {Page && <Page key={route.path} ready={ready} {...route.params} />}
     </RouterContext>
   );
 }

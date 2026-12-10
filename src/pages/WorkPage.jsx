@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from "../lib/motion";
 import { projects, projectTypes, socials } from "../data/site";
 import PageHead from "../site/PageHead";
-import ProjectList, { ProjectLink, ProjectVisual } from "../site/ProjectList";
+import ProjectList, { ProjectVisual } from "../site/ProjectList";
+import { Link } from "../lib/router";
 import RoundButton from "../site/RoundButton";
 import Footer from "../site/Footer";
 
@@ -29,7 +30,7 @@ function ProjectGrid({ items }) {
     <ul ref={root} className="grid">
       {items.map((p) => (
         <li key={p.id} className="card">
-          <ProjectLink project={p} className="card__link">
+          <Link to={`/work/${p.id}`} className="card__link">
             <div className="card__media" style={{ background: p.color }}>
               <ProjectVisual project={p} />
             </div>
@@ -38,7 +39,7 @@ function ProjectGrid({ items }) {
               <p>{p.text}</p>
               <p className="card__cat">{p.category}</p>
             </div>
-          </ProjectLink>
+          </Link>
         </li>
       ))}
     </ul>
