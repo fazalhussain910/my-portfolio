@@ -71,8 +71,20 @@ export const projectTypes = [
   { id: "web", label: "Websites" },
 ];
 
-// Order set by Fazal: AgenticAim, Kisan Dost, NeuralFetch, Invoix FBR, Al-Khalil Bakery.
+// Order set by Fazal: AgenticGPT, AgenticAim, Kisan Dost, NeuralFetch, Invoix FBR, Al-Khalil Bakery.
+// `url: null` = no public link (private repo): the row is shown but not clickable.
 export const projects = [
+  {
+    id: "agentic-gpt",
+    type: "ai",
+    title: "AgenticGPT",
+    category: "Agentic AI · Computer Use",
+    text: "My own ChatGPT-style AI assistant that doesn't just chat, it acts. It can control the computer, take Urdu/English voice commands, control a phone from the PC, and learn tasks by watching me do them. Built solo with LangChain + Claude.",
+    // Repo is private: no code link. No live demo yet; screen recording to come.
+    url: null,
+    image: null,
+    color: "#14181F",
+  },
   {
     id: "agentic-aim",
     type: "ai",

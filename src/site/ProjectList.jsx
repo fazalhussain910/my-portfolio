@@ -23,6 +23,16 @@ export function ProjectVisual({ project, inline = false }) {
   );
 }
 
+/** Opens the project in a new tab, or renders a plain block when there is no public link. */
+export function ProjectLink({ project, className, children }) {
+  if (!project.url) return <div className={className}>{children}</div>;
+  return (
+    <a href={project.url} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+    </a>
+  );
+}
+
 /**
  * Big project rows. With a mouse on a wide screen, a preview box and a round "View"
  * cursor follow the pointer; otherwise each row shows its image inline.
@@ -95,6 +105,7 @@ export default function ProjectList({ projects }) {
 
   const select = contextSafe((index) => {
     if (!motion.current) return;
+    cursor.current.textContent = projects[index].url ? "View" : "Private";
     gsap.to(strip.current, {
       yPercent: (-100 / projects.length) * index,
       duration: 0.5,
@@ -113,7 +124,7 @@ export default function ProjectList({ projects }) {
       >
         {projects.map((p, i) => (
           <li key={p.id} className="project" onMouseEnter={preview ? () => select(i) : undefined}>
-            <a href={p.url} target="_blank" rel="noopener noreferrer" className="project__link">
+            <ProjectLink project={p} className="project__link">
               <div className="project__inner">
                 <div className="project__media" style={{ background: p.color }}>
                   <ProjectVisual project={p} inline />
@@ -124,7 +135,7 @@ export default function ProjectList({ projects }) {
                 </div>
                 <p className="project__cat">{p.category}</p>
               </div>
-            </a>
+            </ProjectLink>
           </li>
         ))}
       </ol>
